@@ -20,10 +20,10 @@ const SAMGApp = {
   config: {
     localStorageKey: 'samg_pacientes',
     chartColors: {
-      primary: '#1976D2',
-      secondary: '#4CAF50',
-      accent: '#FF9800',
-      neutral: '#9E9E9E'
+      primary: '#3968f5',
+      secondary: '#1f9a98',
+      accent: '#d99a3f',
+      neutral: '#6b7488'
     }
   },
 
@@ -814,17 +814,18 @@ const SAMGApp = {
           data: datos,
           backgroundColor: [
             this.config.chartColors.primary,
-            this.config.chartColors.secondary,
             this.config.chartColors.accent,
-            this.config.chartColors.neutral,
-            '#9C27B0',
-            '#E91E63',
-            '#00BCD4',
-            '#FF5722',
-            '#795548',
-            '#607D8B'
+            '#5fd1cd',
+            '#8bb0ff',
+            '#d99a3f',
+            '#e0616b',
+            '#3968f5',
+            '#1f9a98',
+            '#a8b2c7',
+            '#6b7488'
           ],
-          borderWidth: 1
+          borderRadius: 6,
+          borderWidth: 0
         }]
       },
       options: {
@@ -839,22 +840,26 @@ const SAMGApp = {
             text: 'Distribución de Pacientes por Especialidad',
             font: {
               size: 16,
-              family: "'Inter', sans-serif"
+              family: "'Space Grotesk', 'Inter', sans-serif"
             },
-            color: '#212121'
+            color: '#eef1f8'
           }
         },
         scales: {
           y: {
             beginAtZero: true,
             ticks: {
-              stepSize: 1
+              stepSize: 1,
+              color: '#a8b2c7'
             },
             grid: {
-              color: '#E0E0E0'
+              color: 'rgba(148, 163, 184, 0.12)'
             }
           },
           x: {
+            ticks: {
+              color: '#a8b2c7'
+            },
             grid: {
               display: false
             }
@@ -883,6 +888,9 @@ const SAMGApp = {
     
     // Actualizar contador
     this.actualizarContador(pacientesFiltrados.length);
+
+    // Actualizar KPIs
+    this.actualizarKPIs();
     
     console.log('✅ [SAMG] Interfaz actualizada');
   },
@@ -896,6 +904,29 @@ const SAMGApp = {
     if (contador) {
       contador.textContent = cantidad;
     }
+  },
+
+  /**
+   * Actualiza las KPI cards del dashboard (activos, total, costo promedio)
+   */
+  actualizarKPIs: function() {
+    const kpiActivos = document.getElementById('kpi-activos');
+    const kpiTotal = document.getElementById('kpi-total');
+    const kpiCosto = document.getElementById('kpi-costo');
+
+    if (!kpiActivos && !kpiTotal && !kpiCosto) {
+      return;
+    }
+
+    const total = this.state.pacientes.length;
+    const activos = this.state.pacientes.filter(p => p.activo).length;
+    const costoPromedio = total > 0
+      ? Math.round(this.state.pacientes.reduce((sum, p) => sum + p.costo, 0) / total)
+      : 0;
+
+    if (kpiActivos) kpiActivos.textContent = activos;
+    if (kpiTotal) kpiTotal.textContent = total;
+    if (kpiCosto) kpiCosto.textContent = `Q${costoPromedio}`;
   },
 
   /**
@@ -950,6 +981,35 @@ const SAMGApp = {
     const cerrarBtn = document.getElementById('cerrar-modal-btn');
     if (cerrarBtn) {
       cerrarBtn.addEventListener('click', () => this.cerrarModal());
+    }
+
+    // Botón cancelar modal
+    const cancelarBtn = document.getElementById('cancelar-modal-btn');
+    if (cancelarBtn) {
+      cancelarBtn.addEventListener('click', () => this.cerrarModal());
+    }
+
+    // Autocompletar costo según especialidad seleccionada
+    const especialidadSelectModal = document.getElementById('paciente-especialidad');
+    if (especialidadSelectModal) {
+      especialidadSelectModal.addEventListener('change', (e) => {
+        const costosPorEspecialidad = {
+          'Medicina general': 25,
+          'Pediatría': 35,
+          'Psicología': 35,
+          'Dermatología': 35,
+          'Nutrición': 35,
+          'Fisioterapia': 35,
+          'Ginecología': 45,
+          'Cardiología': 45,
+          'Psiquiatría': 45,
+          'Endocrinología': 45
+        };
+        const costoInput = document.getElementById('paciente-costo');
+        if (costoInput && costosPorEspecialidad[e.target.value]) {
+          costoInput.value = costosPorEspecialidad[e.target.value];
+        }
+      });
     }
 
     // Cerrar modal al hacer click fuera
