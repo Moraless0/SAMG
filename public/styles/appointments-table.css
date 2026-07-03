@@ -1,0 +1,215 @@
+/* SAMG - Appointments Table Styles
+   Design: Institucional Médico
+   Approach: Mobile-first responsive table
+*/
+
+/* Variables (Consistentes con SAMG) */
+:root {
+  /* Colores institucionales SAMG */
+  --color-primary-50: #E3F2FD;
+  --color-primary-100: #BBDEFB;
+  --color-primary-700: #1976D2;
+  --color-primary-900: #0D47A1;
+  
+  --color-secondary-50: #E8F5E9;
+  --color-secondary-700: #388E3C;
+  
+  --color-neutral-50: #FAFAFA;
+  --color-neutral-100: #F5F5F5;
+  --color-neutral-200: #EEEEEE;
+  --color-neutral-300: #E0E0E0;
+  --color-neutral-400: #BDBDBD;
+  --color-neutral-600: #757575;
+  --color-neutral-700: #616161;
+  --color-neutral-800: #424242;
+  --color-neutral-900: #212121;
+  
+  /* Estados clínicos */
+  --status-confirmed-bg: #E3F2FD;
+  --status-confirmed-text: #1976D2;
+  --status-completed-bg: #E8F5E9;
+  --status-completed-text: #388E3C;
+  --status-cancelled-bg: #FFF3E0;
+  --status-cancelled-text: #F57C00;
+  
+  /* Tipografía */
+  --font-family-primary: 'Inter', system-ui, sans-serif;
+  --font-family-secondary: 'Merriweather', Georgia, serif;
+  
+  /* Spacing */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  
+  /* Border radius */
+  --border-radius-md: 8px;
+  --border-radius-sm: 4px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Container y Wrapper */
+.appointments-table-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.appointments-table__title {
+  font-family: var(--font-family-secondary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-6);
+}
+
+.appointments-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Table Base Styles */
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-neutral-200);
+}
+
+.appointments-table__head {
+  background-color: var(--color-neutral-100);
+  border-bottom: 2px solid var(--color-neutral-300);
+}
+
+.appointments-table__row {
+  transition: background-color 0.15s ease;
+}
+
+.appointments-table__row:hover {
+  background-color: var(--color-neutral-50);
+}
+
+.appointments-table__row--odd {
+  background-color: #FFFFFF;
+}
+
+.appointments-table__row--even {
+  background-color: var(--color-neutral-50);
+}
+
+/* Header Styles */
+.appointments-table__header {
+  font-family: var(--font-family-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-neutral-200);
+  white-space: nowrap;
+}
+
+.appointments-table__header:first-child {
+  border-top-left-radius: var(--border-radius-md);
+}
+
+.appointments-table__header:last-child {
+  border-top-right-radius: var(--border-radius-md);
+}
+
+/* Cell Styles */
+.appointments-table__cell {
+  font-family: var(--font-family-primary);
+  font-size: 0.875rem;
+  color: var(--color-neutral-800);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.appointments-table__cell:first-child {
+  font-weight: 500;
+  color: var(--color-neutral-900);
+}
+
+/* Badge Styles (Modalidad) */
+.appointments-table__badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: var(--border-radius-sm);
+  white-space: nowrap;
+}
+
+.appointments-table__badge--virtual {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+
+.appointments-table__badge--in-person {
+  background-color: var(--color-secondary-50);
+  color: var(--color-secondary-700);
+}
+
+/* Status Styles (Estado Clínico) */
+.appointments-table__status {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  white-space: nowrap;
+}
+
+.appointments-table__status--confirmed {
+  background-color: var(--status-confirmed-bg);
+  color: var(--status-confirmed-text);
+}
+
+.appointments-table__status--completed {
+  background-color: var(--status-completed-bg);
+  color: var(--status-completed-text);
+}
+
+.appointments-table__status--cancelled {
+  background-color: var(--status-cancelled-bg);
+  color: var(--status-cancelled-text);
+}
+
+/* Responsive (Ocultar columnas en móvil) */
+@media (max-width: 767px) {
+  .appointments-table__header--hide-mobile,
+  .appointments-table__cell--hide-mobile {
+    display: none;
+  }
+  
+  .appointments-table__header,
+  .appointments-table__cell {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.8125rem;
+  }
+  
+  .appointments-table__badge,
+  .appointments-table__status {
+    padding: 3px 8px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .appointments-table__header,
+  .appointments-table__cell {
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.875rem;
+  }
+  
+  .appointments-table-wrapper {
+    overflow-x: auto;
+  }
+}

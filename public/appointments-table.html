@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMG - Appointments Table</title>
+  <link rel="stylesheet" href="styles/appointments-table.css">
+</head>
+<body>
+  <div class="appointments-table-container">
+    <h2 class="appointments-table__title">Historial de Citas Médicas</h2>
+    
+    <div class="appointments-table-wrapper">
+      <table class="appointments-table">
+        <thead class="appointments-table__head">
+          <tr class="appointments-table__row appointments-table__row--header">
+            <th class="appointments-table__header" scope="col">Especialidad</th>
+            <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Médico Asignado</th>
+            <th class="appointments-table__header" scope="col">Modalidad</th>
+            <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Fecha de Consulta</th>
+            <th class="appointments-table__header" scope="col">Costo (GTQ)</th>
+            <th class="appointments-table__header" scope="col">Estado Clínico</th>
+          </tr>
+        </thead>
+        
+        <tbody class="appointments-table__body">
+          <!-- Registro 1 -->
+          <tr class="appointments-table__row appointments-table__row--odd">
+            <td class="appointments-table__cell">Cardiología</td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Carlos García</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+            </td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">15 Ene 2024</td>
+            <td class="appointments-table__cell">Q250.00</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
+            </td>
+          </tr>
+          
+          <!-- Registro 2 -->
+          <tr class="appointments-table__row appointments-table__row--even">
+            <td class="appointments-table__cell">Medicina General</td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. María López</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
+            </td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">10 Ene 2024</td>
+            <td class="appointments-table__cell">Q150.00</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__status appointments-table__status--completed">Completada</span>
+            </td>
+          </tr>
+          
+          <!-- Registro 3 -->
+          <tr class="appointments-table__row appointments-table__row--odd">
+            <td class="appointments-table__cell">Pediatría</td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Roberto Méndez</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+            </td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">08 Ene 2024</td>
+            <td class="appointments-table__cell">Q200.00</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__status appointments-table__status--completed">Completada</span>
+            </td>
+          </tr>
+          
+          <!-- Registro 4 -->
+          <tr class="appointments-table__row appointments-table__row--even">
+            <td class="appointments-table__cell">Dermatología</td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. Ana Castillo</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
+            </td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">05 Ene 2024</td>
+            <td class="appointments-table__cell">Q300.00</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__status appointments-table__status--cancelled">Cancelada</span>
+            </td>
+          </tr>
+          
+          <!-- Registro 5 -->
+          <tr class="appointments-table__row appointments-table__row--odd">
+            <td class="appointments-table__cell">Nutrición</td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Lic. Laura González</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+            </td>
+            <td class="appointments-table__cell appointments-table__cell--hide-mobile">20 Ene 2024</td>
+            <td class="appointments-table__cell">Q180.00</td>
+            <td class="appointments-table__cell">
+              <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
