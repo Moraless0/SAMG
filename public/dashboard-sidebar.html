@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMG - Sidebar Dashboard</title>
+  <link rel="stylesheet" href="styles/sidebar.css">
+</head>
+<body>
+  <!-- Sidebar Toggle Button (Mobile) -->
+  <button 
+    class="sidebar-toggle" 
+    id="sidebarToggle" 
+    aria-label="Abrir menú de navegación"
+    aria-expanded="false"
+    aria-controls="sidebar"
+  >
+    <span class="sidebar-toggle__icon sidebar-toggle__icon--hamburger">☰</span>
+    <span class="sidebar-toggle__icon sidebar-toggle__icon--close" hidden>✕</span>
+  </button>
+
+  <!-- Overlay Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Sidebar -->
+  <aside 
+    class="sidebar" 
+    id="sidebar" 
+    aria-label="Navegación principal"
+    hidden
+  >
+    <!-- Sidebar Header -->
+    <div class="sidebar__header">
+      <div class="sidebar__brand">
+        <img src="/assets/images/logo.svg" alt="SAMG Logo" class="sidebar__logo">
+        <span class="sidebar__brand-name">SAMG</span>
+      </div>
+    </div>
+  
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar__nav" aria-label="Menú principal">
+      <ul class="sidebar__nav-list">
+        <li class="sidebar__nav-item">
+          <a href="/dashboard" class="sidebar__nav-link sidebar__nav-link--active">
+            <span class="sidebar__nav-icon">🏠</span>
+            <span class="sidebar__nav-text">Inicio</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/citas" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">📅</span>
+            <span class="sidebar__nav-text">Mis Citas</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/historial" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">📋</span>
+            <span class="sidebar__nav-text">Historial Médico</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/recetas" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">💊</span>
+            <span class="sidebar__nav-text">Recetas</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/resultados" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">🔬</span>
+            <span class="sidebar__nav-text">Resultados de Laboratorio</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/signos" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">❤️</span>
+            <span class="sidebar__nav-text">Signos Vitales</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/medicamentos" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">💊</span>
+            <span class="sidebar__nav-text">Medicamentos</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/documentos" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">📁</span>
+            <span class="sidebar__nav-text">Documentos</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  
+    <!-- Sidebar Footer -->
+    <div class="sidebar__footer">
+      <ul class="sidebar__nav-list">
+        <li class="sidebar__nav-item">
+          <a href="/configuracion" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">⚙️</span>
+            <span class="sidebar__nav-text">Configuración</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/perfil" class="sidebar__nav-link">
+            <span class="sidebar__nav-icon">👤</span>
+            <span class="sidebar__nav-text">Mi Perfil</span>
+          </a>
+        </li>
+        <li class="sidebar__nav-item">
+          <a href="/logout" class="sidebar__nav-link sidebar__nav-link--logout">
+            <span class="sidebar__nav-icon">🚪</span>
+            <span class="sidebar__nav-text">Cerrar Sesión</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <script src="js/sidebar.js"></script>
+</body>
+</html>
