@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAMG - Inicio de sesión">
+  <title>SAMG - Iniciar Sesión</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-card__header">
+        <img src="assets/images/logo.svg" alt="SAMG Logo" class="login-card__logo">
+        <h1 class="login-card__title">SAMG</h1>
+        <p class="login-card__subtitle">Sistema de Atención Médica Guatemalteca</p>
+      </div>
+
+      <form class="login-form" id="login-form">
+        <div class="login-form__field">
+          <label for="username" class="login-form__label">Usuario</label>
+          <div class="login-form__input-wrapper">
+            <svg class="login-form__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="username" name="username" class="login-form__input" placeholder="Ingresa tu usuario" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="login-form__field">
+          <label for="password" class="login-form__label">Contraseña</label>
+          <div class="login-form__input-wrapper">
+            <svg class="login-form__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="password" name="password" class="login-form__input" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="login-form__message" id="login-message"></div>
+
+        <button type="submit" class="login-form__btn">
+          <span>Iniciar Sesión</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <div class="login-card__footer">
+        <a href="dashboard.html" class="login-card__dashboard-btn">Ir al Panel de Pacientes →</a>
+        <a href="index.html" class="login-card__link">← Volver al inicio</a>
+        <p class="login-card__hint">Usuario demo: <strong>admin</strong> · Contraseña: <strong>1234</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Si ya hay sesión, redirigir al dashboard
+    if (SAMGAuth.getCurrentUser()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var user = document.getElementById('username').value.trim();
+      var pass = document.getElementById('password').value.trim();
+      var msg = document.getElementById('login-message');
+
+      if (SAMGAuth.login(user, pass)) {
+        msg.className = 'login-form__message login-form__message--success';
+        msg.textContent = 'Inicio de sesión exitoso. Redirigiendo...';
+        setTimeout(function() {
+          window.location.href = 'dashboard.html';
+        }, 800);
+      } else {
+        msg.className = 'login-form__message login-form__message--error';
+        msg.textContent = 'Usuario o contraseña incorrectos.';
+      }
+    });
+  </script>
+</body>
+</html>

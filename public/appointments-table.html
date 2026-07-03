@@ -3,102 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAMG - Appointments Table</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="SAMG - Historial de citas médicas">
+  <title>SAMG - Historial de Citas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/sidebar.css">
   <link rel="stylesheet" href="styles/appointments-table.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
 </head>
 <body>
-  <div class="appointments-table-container">
-    <h2 class="appointments-table__title">Historial de Citas Médicas</h2>
-    
-    <div class="appointments-table-wrapper">
-      <table class="appointments-table">
-        <thead class="appointments-table__head">
-          <tr class="appointments-table__row appointments-table__row--header">
-            <th class="appointments-table__header" scope="col">Especialidad</th>
-            <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Médico Asignado</th>
-            <th class="appointments-table__header" scope="col">Modalidad</th>
-            <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Fecha de Consulta</th>
-            <th class="appointments-table__header" scope="col">Costo (GTQ)</th>
-            <th class="appointments-table__header" scope="col">Estado Clínico</th>
-          </tr>
-        </thead>
-        
-        <tbody class="appointments-table__body">
-          <!-- Registro 1 -->
-          <tr class="appointments-table__row appointments-table__row--odd">
-            <td class="appointments-table__cell">Cardiología</td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Carlos García</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
-            </td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">15 Ene 2024</td>
-            <td class="appointments-table__cell">Q250.00</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
-            </td>
-          </tr>
-          
-          <!-- Registro 2 -->
-          <tr class="appointments-table__row appointments-table__row--even">
-            <td class="appointments-table__cell">Medicina General</td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. María López</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
-            </td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">10 Ene 2024</td>
-            <td class="appointments-table__cell">Q150.00</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__status appointments-table__status--completed">Completada</span>
-            </td>
-          </tr>
-          
-          <!-- Registro 3 -->
-          <tr class="appointments-table__row appointments-table__row--odd">
-            <td class="appointments-table__cell">Pediatría</td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Roberto Méndez</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
-            </td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">08 Ene 2024</td>
-            <td class="appointments-table__cell">Q200.00</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__status appointments-table__status--completed">Completada</span>
-            </td>
-          </tr>
-          
-          <!-- Registro 4 -->
-          <tr class="appointments-table__row appointments-table__row--even">
-            <td class="appointments-table__cell">Dermatología</td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. Ana Castillo</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
-            </td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">05 Ene 2024</td>
-            <td class="appointments-table__cell">Q300.00</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__status appointments-table__status--cancelled">Cancelada</span>
-            </td>
-          </tr>
-          
-          <!-- Registro 5 -->
-          <tr class="appointments-table__row appointments-table__row--odd">
-            <td class="appointments-table__cell">Nutrición</td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">Lic. Laura González</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
-            </td>
-            <td class="appointments-table__cell appointments-table__cell--hide-mobile">20 Ene 2024</td>
-            <td class="appointments-table__cell">Q180.00</td>
-            <td class="appointments-table__cell">
-              <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <button
+    class="sidebar-toggle"
+    id="sidebarToggle"
+    aria-label="Abrir menú de navegación"
+    aria-expanded="false"
+    aria-controls="sidebar"
+  >
+    <span class="sidebar-toggle__icon sidebar-toggle__icon--hamburger">☰</span>
+    <span class="sidebar-toggle__icon sidebar-toggle__icon--close" hidden>✕</span>
+  </button>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal" hidden>
+      <div class="sidebar__header">
+        <div class="sidebar__brand">
+          <img src="assets/images/logo.svg" alt="SAMG Logo" class="sidebar__logo">
+          <span class="sidebar__brand-name">SAMG</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Menú principal">
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item">
+            <a href="dashboard.html" class="sidebar__nav-link">
+              <span class="sidebar__nav-icon">🏠</span>
+              <span class="sidebar__nav-text">Panel de Pacientes</span>
+            </a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="appointments-table.html" class="sidebar__nav-link sidebar__nav-link--active">
+              <span class="sidebar__nav-icon">📅</span>
+              <span class="sidebar__nav-text">Historial de Citas</span>
+            </a>
+          </li>
+          <li class="sidebar__nav-item">
+            <a href="index.html" class="sidebar__nav-link">
+              <span class="sidebar__nav-icon">🌐</span>
+              <span class="sidebar__nav-text">Landing Page</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        <ul class="sidebar__nav-list">
+          <li class="sidebar__nav-item">
+            <a href="#" class="sidebar__nav-link sidebar__nav-link--logout" id="logout-btn">
+              <span class="sidebar__nav-icon">🚪</span>
+              <span class="sidebar__nav-text">Cerrar Sesión</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <h1 class="dashboard-header__title">Historial de Citas</h1>
+        <p class="dashboard-header__subtitle">Registro de citas médicas programadas y completadas</p>
+      </div>
+
+      <section class="dashboard-section">
+        <div class="appointments-table-container">
+          <div class="appointments-table-wrapper">
+            <table class="appointments-table">
+              <thead class="appointments-table__head">
+                <tr class="appointments-table__row appointments-table__row--header">
+                  <th class="appointments-table__header" scope="col">Especialidad</th>
+                  <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Médico Asignado</th>
+                  <th class="appointments-table__header" scope="col">Modalidad</th>
+                  <th class="appointments-table__header appointments-table__header--hide-mobile" scope="col">Fecha de Consulta</th>
+                  <th class="appointments-table__header" scope="col">Costo (GTQ)</th>
+                  <th class="appointments-table__header" scope="col">Estado Clínico</th>
+                </tr>
+              </thead>
+              
+              <tbody class="appointments-table__body">
+                <tr class="appointments-table__row appointments-table__row--odd">
+                  <td class="appointments-table__cell">Cardiología</td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Carlos García</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+                  </td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">15 Ene 2024</td>
+                  <td class="appointments-table__cell">Q250.00</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
+                  </td>
+                </tr>
+                
+                <tr class="appointments-table__row appointments-table__row--even">
+                  <td class="appointments-table__cell">Medicina General</td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. María López</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
+                  </td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">10 Ene 2024</td>
+                  <td class="appointments-table__cell">Q150.00</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__status appointments-table__status--completed">Completada</span>
+                  </td>
+                </tr>
+                
+                <tr class="appointments-table__row appointments-table__row--odd">
+                  <td class="appointments-table__cell">Pediatría</td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dr. Roberto Méndez</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+                  </td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">08 Ene 2024</td>
+                  <td class="appointments-table__cell">Q200.00</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__status appointments-table__status--completed">Completada</span>
+                  </td>
+                </tr>
+                
+                <tr class="appointments-table__row appointments-table__row--even">
+                  <td class="appointments-table__cell">Dermatología</td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">Dra. Ana Castillo</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__badge appointments-table__badge--in-person">Presencial</span>
+                  </td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">05 Ene 2024</td>
+                  <td class="appointments-table__cell">Q300.00</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__status appointments-table__status--cancelled">Cancelada</span>
+                  </td>
+                </tr>
+                
+                <tr class="appointments-table__row appointments-table__row--odd">
+                  <td class="appointments-table__cell">Nutrición</td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">Lic. Laura González</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__badge appointments-table__badge--virtual">Virtual</span>
+                  </td>
+                  <td class="appointments-table__cell appointments-table__cell--hide-mobile">20 Ene 2024</td>
+                  <td class="appointments-table__cell">Q180.00</td>
+                  <td class="appointments-table__cell">
+                    <span class="appointments-table__status appointments-table__status--confirmed">Confirmada</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    SAMGAuth.requireAuth();
+    document.getElementById('logout-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      SAMGAuth.logout();
+    });
+  </script>
 </body>
 </html>
