@@ -1,0 +1,147 @@
+/* ============================================================
+   SAMG - Design System Tokens
+   Estética: Futurista sobria (sin neón), tipografía moderna
+   Uso: importar en cada hoja de estilos con @import
+   ============================================================ */
+
+:root {
+  /* ---------- Tipografía ---------- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-wide: 0.04em;
+
+  /* ---------- Colores base: Navy/Slate profundo ---------- */
+  --bg-void: #05070d;
+  --bg-base: #0a0e1a;
+  --bg-surface: #0f1424;
+  --bg-surface-alt: #141a2e;
+  --bg-elevated: #1a2138;
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  /* ---------- Acento primario: Azul eléctrico sobrio ---------- */
+  --color-primary-50: #eef4ff;
+  --color-primary-100: #dbe7ff;
+  --color-primary-200: #b8cfff;
+  --color-primary-300: #8bb0ff;
+  --color-primary-400: #5c8dff;
+  --color-primary-500: #3968f5;
+  --color-primary-600: #2850d6;
+  --color-primary-700: #213fab;
+  --color-primary-800: #1c3486;
+  --color-primary-900: #182b6b;
+
+  /* ---------- Acento secundario: Cian/Teal (sin brillo neón) ---------- */
+  --color-accent-50: #e9fbfa;
+  --color-accent-100: #cbf3f0;
+  --color-accent-200: #99e6e2;
+  --color-accent-300: #5fd1cd;
+  --color-accent-400: #33b6b3;
+  --color-accent-500: #1f9a98;
+  --color-accent-600: #187e7e;
+  --color-accent-700: #146364;
+
+  /* ---------- Semántico ---------- */
+  --color-success: #35b28c;
+  --color-success-bg: rgba(53, 178, 140, 0.12);
+  --color-warning: #d99a3f;
+  --color-warning-bg: rgba(217, 154, 63, 0.12);
+  --color-error: #e0616b;
+  --color-error-bg: rgba(224, 97, 107, 0.12);
+  --color-info: var(--color-primary-400);
+  --color-info-bg: rgba(92, 141, 255, 0.12);
+
+  /* ---------- Texto ---------- */
+  --text-primary: #eef1f8;
+  --text-secondary: #a8b2c7;
+  --text-tertiary: #6b7488;
+  --text-inverse: #05070d;
+
+  /* ---------- Neutrales (para páginas claras/tablas) ---------- */
+  --color-neutral-50: #f7f8fb;
+  --color-neutral-100: #eceef4;
+  --color-neutral-200: #dde1eb;
+  --color-neutral-300: #c3c9d9;
+  --color-neutral-400: #9aa3ba;
+  --color-neutral-500: #717c96;
+  --color-neutral-600: #545e77;
+  --color-neutral-700: #3c4457;
+  --color-neutral-800: #262c3b;
+  --color-neutral-900: #141823;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* ---------- Layout ---------- */
+  --container-max-width: 1280px;
+  --header-height: 76px;
+
+  /* ---------- Radios ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* ---------- Sombras (suaves, sin glow neón) ---------- */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 20, 0.4);
+  --shadow-md: 0 4px 16px rgba(2, 6, 20, 0.35);
+  --shadow-lg: 0 12px 32px rgba(2, 6, 20, 0.45);
+  --shadow-xl: 0 24px 64px rgba(2, 6, 20, 0.55);
+  --shadow-glow-primary: 0 0 0 1px rgba(57, 104, 245, 0.25), 0 8px 30px rgba(57, 104, 245, 0.18);
+  --shadow-glow-accent: 0 0 0 1px rgba(31, 154, 152, 0.25), 0 8px 30px rgba(31, 154, 152, 0.16);
+
+  /* ---------- Vidrio (glassmorphism sobrio) ---------- */
+  --glass-bg: rgba(20, 26, 46, 0.6);
+  --glass-bg-light: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(148, 163, 184, 0.14);
+  --glass-blur: blur(20px);
+
+  /* ---------- Gradientes de marca ---------- */
+  --gradient-primary: linear-gradient(135deg, #182b6b 0%, #213fab 45%, #146364 100%);
+  --gradient-mesh: radial-gradient(60% 60% at 15% 10%, rgba(57, 104, 245, 0.22) 0%, transparent 60%),
+                   radial-gradient(50% 50% at 85% 20%, rgba(31, 154, 152, 0.18) 0%, transparent 60%),
+                   radial-gradient(70% 70% at 50% 100%, rgba(28, 52, 134, 0.25) 0%, transparent 60%);
+  --gradient-text: linear-gradient(90deg, #8bb0ff 0%, #5fd1cd 100%);
+  --gradient-border: linear-gradient(135deg, rgba(139, 176, 255, 0.5), rgba(95, 209, 205, 0.3));
+
+  /* ---------- Transiciones ---------- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
